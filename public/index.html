@@ -5,6 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog Platform</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ===== Responsive Navigation Styles ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #333;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      z-index: 1000;
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header__logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .header__hamburger {
+      display: none; /* hidden on desktop */
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    .header__nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .header__nav-link {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .header__nav-link:hover {
+      color: #ffa500;
+    }
+
+    /* Mobile styles */
+    @media (max-width: 767px) {
+      .header__hamburger {
+        display: block;
+      }
+
+      .header__nav {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .header__nav--open {
+        max-height: 500px; /* enough to show all links */
+      }
+
+      .header__nav-link {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #555;
+      }
+    }
+
+    /* Prevent content from hiding under fixed header */
+    body {
+      padding-top: 60px; /* adjust if header height changes */
+    }
+  </style>
 </head>
 <body>
 
