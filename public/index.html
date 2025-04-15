@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" role="banner">
+    <div class="header__logo">📝 Blog Platform</div>
+    <nav class="header__nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/posts">Posts</a>
+      <a href="/categories">Categories</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main" role="main">
+
+    <!-- Full-width hero section -->
+    <section class="full-width" aria-labelledby="hero-title">
+      <h2 id="hero-title">Welcome to the Blog Platform</h2>
+      <p>Discover articles, tutorials, and insights on web development, design, and technology. Built with TypeScript, Node.js, and Express.</p>
+      <a href="/posts" class="btn btn--primary" style="margin-top: 0.75rem;">Browse Posts</a>
+    </section>
+
+    <!-- Card 1 -->
+    <article class="content-card" aria-labelledby="card1-title">
+      <h2 id="card1-title">Getting Started with TypeScript</h2>
+      <p>TypeScript adds static type checking to JavaScript, helping you catch errors early and write more maintainable code for your projects.</p>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">TypeScript</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Tutorial</span>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="content-card" aria-labelledby="card2-title">
+      <h2 id="card2-title">CSS Grid Layout Guide</h2>
+      <p>Master CSS Grid to create complex, responsive layouts with ease. Learn about grid containers, items, tracks, and responsive patterns.</p>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">CSS</span>
+        <span class="tag">Grid</span>
+        <span class="tag">Design</span>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="content-card" aria-labelledby="card3-title">
+      <h2 id="card3-title">Building RESTful APIs with Express</h2>
+      <p>Learn how to design and implement RESTful APIs using Express.js, with proper routing, middleware, error handling, and validation.</p>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+        <span class="tag">API</span>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="content-card" aria-labelledby="card4-title">
+      <h2 id="card4-title">Database Design Best Practices</h2>
+      <p>Explore effective database design patterns including normalization, indexing strategies, and relationship modeling for scalable applications.</p>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">Database</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Architecture</span>
+      </div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="content-card" aria-labelledby="card5-title">
+      <h2 id="card5-title">Authentication & Authorization</h2>
+      <p>Implement secure authentication flows with JWT, session management, and role-based access control for your Node.js applications.</p>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">Security</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Auth</span>
+      </div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="content-card" aria-labelledby="card6-title">
+      <h2 id="card6-title">Testing with Jest & Supertest</h2>
+      <p>Write comprehensive tests for your backend applications using Jest for unit tests and Supertest for integration testing of your API endpoints.</p>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <span class="tag">Testing</span>
+        <span class="tag">Jest</span>
+        <span class="tag">TDD</span>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <span>&copy; 2024 Blog Platform. All rights reserved.</span>
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
