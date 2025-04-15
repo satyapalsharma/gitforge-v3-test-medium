@@ -8,15 +8,30 @@
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
+  <!-- ===== HEADER / NAVBAR ===== -->
   <header class="header" role="banner">
-    <div class="header__logo">📝 Blog Platform</div>
-    <nav class="header__nav" aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/posts">Posts</a>
-      <a href="/categories">Categories</a>
-      <a href="/about">About</a>
-    </nav>
+    <div class="header__inner">
+      <div class="header__logo">📝 Blog Platform</div>
+
+      <!-- Hamburger toggle button (visible on mobile) -->
+      <button
+        class="header__hamburger"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        type="button"
+      >
+        ☰
+      </button>
+
+      <nav class="header__nav" id="nav-menu" aria-label="Main navigation" role="navigation">
+        <a href="/" class="header__nav-link">Home</a>
+        <a href="/about" class="header__nav-link">About</a>
+        <a href="/services" class="header__nav-link">Services</a>
+        <a href="/contact" class="header__nav-link">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <!-- ===== MAIN CONTENT ===== -->
@@ -109,5 +124,6 @@
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
