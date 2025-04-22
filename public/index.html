@@ -3,213 +3,302 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog Platform</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Toast Notifications</title>
   <style>
-    /* ===== Responsive Navigation Styles ===== */
-    .header {
+    /* Toast container — fixed top-right */
+    #toast-container {
       position: fixed;
-      top: 0;
-      left: 0;
+      top: 1rem;
+      right: 1rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 360px;
       width: 100%;
-      background-color: #333;
+      pointer-events: none;
+    }
+
+    /* Individual toast */
+    .toast {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
       color: #fff;
-      padding: 0.5rem 1rem;
-      z-index: 1000;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.925rem;
+      line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      pointer-events: auto;
+      animation: toast-fade-in 0.3s ease forwards;
+      word-break: break-word;
     }
 
-    .header__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .header__logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-
-    .header__hamburger {
-      display: none; /* hidden on desktop */
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 0.25rem;
-    }
-
-    .header__nav {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .header__nav-link {
-      color: #fff;
-      text-decoration: none;
-      padding: 0.5rem;
-      transition: color 0.2s;
-    }
-
-    .header__nav-link:hover {
-      color: #ffa500;
-    }
-
-    /* Mobile styles */
-    @media (max-width: 767px) {
-      .header__hamburger {
-        display: block;
+    /* Fade-in animation */
+    @keyframes toast-fade-in {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
       }
-
-      .header__nav {
-        display: block;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: #333;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
-      }
-
-      .header__nav--open {
-        max-height: 500px; /* enough to show all links */
-      }
-
-      .header__nav-link {
-        display: block;
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid #555;
+      to {
+        opacity: 1;
+        transform: translateX(0);
       }
     }
 
-    /* Prevent content from hiding under fixed header */
+    /* Type-specific background colors */
+    .toast--info {
+      background-color: #3b82f6; /* blue */
+    }
+    .toast--success {
+      background-color: #22c55e; /* green */
+    }
+    .toast--warning {
+      background-color: #f97316; /* orange */
+    }
+    .toast--error {
+      background-color: #ef4444; /* red */
+    }
+
+    /* Form styling */
     body {
-      padding-top: 60px; /* adjust if header height changes */
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-card h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: #1a1a1a;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+      color: #374151;
+      font-size: 0.875rem;
+    }
+
+    .form-group select,
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.925rem;
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+
+    .form-group select:focus,
+    .form-group input[type="text"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    .form-group button {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .form-group button:hover {
+      background: #2563eb;
+    }
+
+    .form-group button:active {
+      transform: scale(0.98);
+    }
+
+    .connection-status {
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    .connection-status--connected {
+      color: #22c55e;
+    }
+
+    .connection-status--disconnected {
+      color: #ef4444;
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== HEADER / NAVBAR ===== -->
-  <header class="header" role="banner">
-    <div class="header__inner">
-      <div class="header__logo">📝 Blog Platform</div>
+  <div class="form-card">
+    <h1>Send Toast Notification</h1>
 
-      <!-- Hamburger toggle button (visible on mobile) -->
-      <button
-        class="header__hamburger"
-        id="nav-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="nav-menu"
-        type="button"
-      >
-        ☰
-      </button>
-
-      <nav class="header__nav" id="nav-menu" aria-label="Main navigation" role="navigation">
-        <a href="/" class="header__nav-link">Home</a>
-        <a href="/about" class="header__nav-link">About</a>
-        <a href="/services" class="header__nav-link">Services</a>
-        <a href="/contact" class="header__nav-link">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="main" role="main">
-
-    <!-- Full-width hero section -->
-    <section class="full-width" aria-labelledby="hero-title">
-      <h2 id="hero-title">Welcome to the Blog Platform</h2>
-      <p>Discover articles, tutorials, and insights on web development, design, and technology. Built with TypeScript, Node.js, and Express.</p>
-      <a href="/posts" class="btn btn--primary" style="margin-top: 0.75rem;">Browse Posts</a>
-    </section>
-
-    <!-- Card 1 -->
-    <article class="content-card" aria-labelledby="card1-title">
-      <h2 id="card1-title">Getting Started with TypeScript</h2>
-      <p>TypeScript adds static type checking to JavaScript, helping you catch errors early and write more maintainable code for your projects.</p>
-      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <span class="tag">TypeScript</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Tutorial</span>
+    <form id="notification-form">
+      <div class="form-group">
+        <label for="type">Type</label>
+        <select id="type" name="type" required>
+          <option value="info">info</option>
+          <option value="success">success</option>
+          <option value="warning">warning</option>
+          <option value="error">error</option>
+        </select>
       </div>
-    </article>
 
-    <!-- Card 2 -->
-    <article class="content-card" aria-labelledby="card2-title">
-      <h2 id="card2-title">CSS Grid Layout Guide</h2>
-      <p>Master CSS Grid to create complex, responsive layouts with ease. Learn about grid containers, items, tracks, and responsive patterns.</p>
-      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <span class="tag">CSS</span>
-        <span class="tag">Grid</span>
-        <span class="tag">Design</span>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <input type="text" id="message" name="message" placeholder="Enter notification message" required />
       </div>
-    </article>
 
-    <!-- Card 3 -->
-    <article class="content-card" aria-labelledby="card3-title">
-      <h2 id="card3-title">Building RESTful APIs with Express</h2>
-      <p>Learn how to design and implement RESTful APIs using Express.js, with proper routing, middleware, error handling, and validation.</p>
-      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <span class="tag">Node.js</span>
-        <span class="tag">Express</span>
-        <span class="tag">API</span>
+      <div class="form-group">
+        <button type="submit">Send Notification</button>
       </div>
-    </article>
+    </form>
 
-    <!-- Card 4 -->
-    <article class="content-card" aria-labelledby="card4-title">
-      <h2 id="card4-title">Database Design Best Practices</h2>
-      <p>Explore effective database design patterns including normalization, indexing strategies, and relationship modeling for scalable applications.</p>
-      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <span class="tag">Database</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Architecture</span>
-      </div>
-    </article>
+    <div class="connection-status" id="connection-status">Connecting to server...</div>
+  </div>
 
-    <!-- Card 5 -->
-    <article class="content-card" aria-labelledby="card5-title">
-      <h2 id="card5-title">Authentication &amp; Authorization</h2>
-      <p>Implement secure authentication flows with JWT, session management, and role-based access control for your Node.js applications.</p>
-      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <span class="tag">Security</span>
-        <span class="tag">JWT</span>
-        <span class="tag">Auth</span>
-      </div>
-    </article>
+  <!-- Toast notifications will be appended here -->
+  <div id="toast-container"></div>
 
-    <!-- Card 6 -->
-    <article class="content-card" aria-labelledby="card6-title">
-      <h2 id="card6-title">Testing with Jest &amp; Supertest</h2>
-      <p>Write comprehensive tests for your backend applications using Jest for unit tests and Supertest for integration testing of your API endpoints.</p>
-      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <span class="tag">Testing</span>
-        <span class="tag">Jest</span>
-        <span class="tag">TDD</span>
-      </div>
-    </article>
+  <script>
+    (function () {
+      'use strict';
 
-  </main>
+      const toastContainer = document.getElementById('toast-container');
+      const form = document.getElementById('notification-form');
+      const typeSelect = document.getElementById('type');
+      const messageInput = document.getElementById('message');
+      const connectionStatus = document.getElementById('connection-status');
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer" role="contentinfo">
-    <div class="footer__inner">
-      <span>&copy; 2024 Blog Platform. All rights reserved.</span>
-      <nav class="footer__links" aria-label="Footer navigation">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/contact">Contact</a>
-      </nav>
-    </div>
-  </footer>
+      /**
+       * Map notification type to CSS class for background color.
+       */
+      function getTypeClass(type) {
+        switch (type) {
+          case 'info':    return 'toast--info';
+          case 'success': return 'toast--success';
+          case 'warning': return 'toast--warning';
+          case 'error':   return 'toast--error';
+          default:        return 'toast--info';
+        }
+      }
 
-  <script src="script.js"></script>
+      /**
+       * Create a toast element and append it to the container.
+       * Automatically removes it after 5 seconds.
+       */
+      function showToast(type, message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + getTypeClass(type);
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        // Remove after 5 seconds with fade-out
+        setTimeout(function () {
+          toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(100%)';
+          setTimeout(function () {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 300);
+        }, 5000);
+      }
+
+      // ── Set up SSE connection via EventSource ──────────────────
+      var eventSource = null;
+
+      function connectSSE() {
+        eventSource = new EventSource('/api/subscribe');
+
+        eventSource.onopen = function () {
+          connectionStatus.textContent = 'Connected to notification stream';
+          connectionStatus.className = 'connection-status connection-status--connected';
+        };
+
+        eventSource.onmessage = function (event) {
+          try {
+            var data = JSON.parse(event.data);
+            showToast(data.type, data.message);
+          } catch (e) {
+            console.error('Failed to parse SSE message:', e);
+          }
+        };
+
+        eventSource.onerror = function () {
+          connectionStatus.textContent = 'Disconnected — retrying...';
+          connectionStatus.className = 'connection-status connection-status--disconnected';
+          // EventSource auto-reconnects
+        };
+      }
+
+      // ── Handle form submission ─────────────────────────────────
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var type = typeSelect.value;
+        var message = messageInput.value.trim();
+
+        if (!message) {
+          return;
+        }
+
+        fetch('/api/notifications', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ type: type, message: message })
+        })
+          .then(function (response) {
+            if (!response.ok) {
+              return response.json().then(function (err) {
+                throw new Error(err.error || 'Request failed');
+              });
+            }
+            return response.json();
+          })
+          .then(function (data) {
+            // Clear the message input on success
+            messageInput.value = '';
+            console.log('Notification sent:', data);
+          })
+          .catch(function (err) {
+            console.error('Error sending notification:', err);
+            showToast('error', 'Failed to send: ' + err.message);
+          });
+      });
+
+      // ── Initialize SSE on page load ────────────────────────────
+      connectSSE();
+    })();
+  </script>
+
 </body>
 </html>
